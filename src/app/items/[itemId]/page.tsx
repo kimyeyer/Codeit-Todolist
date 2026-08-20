@@ -10,13 +10,23 @@ import { SubmitHandler, useForm } from "react-hook-form";
 
 const tenantId = process.env.NEXT_PUBLIC_TENANT_ID || '';
 
+/**
+ * 할 일의 상세 정보 조회, 수정 및 삭제 처리를 담당하는 상세 페이지 컴포넌트입니다.
+ * React Hook Form을 활용한 폼 데이터 바인딩 및 유효성 검사, 이미지 업로드, 삭제 기능을 수행합니다.
+ */
 export default function ItemPage() {
     const { itemId } = useParams<{ itemId: string }>();
     const router = useRouter();
+
+    // 이미지 등록, 정보 수정, 삭제 처리를 위한 React Query Mutation 훅들
     const { mutateAsync: postImages } = usePostImages();
     const { mutateAsync: updateItem } = useUpdateItem();
     const { mutateAsync: deleteItemm } = useDeleteItem();
+
+    // 특정 할 일의 원본 상세 데이터 조회
     const { data } = useGetItemDetail({ tenantId, itemId: Number(itemId) });
+
+    // React Hook Form을 사용한 폼 제어 및 관리
     const { register, handleSubmit, reset, formState, setValue, watch } = useForm<Item>();
     useEffect(() => {
         if (data) {
@@ -26,6 +36,11 @@ export default function ItemPage() {
 
     const { ref: nameRef, ...nameProps } = register("name");
     const { ref: isCompletedRef, ...isCompletedProps } = register("isCompleted");
+
+    /**
+     * 폼 제출(Submit) 시 수정된 정보를 API로 전송하는 핸들러입니다.
+     * @param {Item} data - 수정된 폼 데이터 (제목, 메모, 이미지, 완료 상태 등)
+     */
     const onSubmit: SubmitHandler<Item> = async (data) => {
         try {
             const { name, memo, imageUrl, isCompleted, id } = data
@@ -37,6 +52,11 @@ export default function ItemPage() {
             alert('error!!')
         }
     }
+
+    /**
+     * 삭제 버튼 클릭 시 해당 아이템을 삭제 요청하는 이벤트 핸들러입니다.
+     * @param {React.MouseEvent} e - 클릭 이벤트 객체
+     */
     const onDelete = async (e: React.MouseEvent) => {
         e.preventDefault();
         try {

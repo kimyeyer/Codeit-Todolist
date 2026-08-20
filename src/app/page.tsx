@@ -6,54 +6,66 @@ import CheckList from "@/app/components/common/CheckList";
 import SearchBar from "@/app/components/common/SearchBar";
 import { Item, Items, useGetItems, usePostItem, useUpdateItem } from "@/hooks/item";
 import Link from "next/link";
+import { catchError } from "next/error";
 
 const tenantId = process.env.NEXT_PUBLIC_TENANT_ID || '';
+
+/**
+ * 애플리케이션의 메인(홈) 페이지 컴포넌트입니다.
+ * 할 일 등록 기능과 TO-DO / DONE 리스트를 반응형 레이아웃으로 렌더링합니다.
+ */
 export default function Home() {
+  // 새 할 일 입력값
   const [search, setSearch] = useState<string>('');
 
+  // 할 일 목록 조회 및 생성/수정용 React Query 커스텀 훅 호출
   const { data = [], isLoading } = useGetItems({ tenantId });
-  const { mutate: postItem } = usePostItem();
-  const { mutate: updateItem } = useUpdateItem();
+  const { mutateAsync: postItem } = usePostItem();
+  const { mutateAsync: updateItem } = useUpdateItem();
 
+  // 전체 데이터에서 완료 여부(isCompleted)를 기준으로 할 일(todoList)과 완료(doneList) 배열로 분류
   const todoList = data?.filter((item) => !item.isCompleted);
   const doneList = data?.filter((item) => item.isCompleted);
-  // Func
+
+  /* Func */
+
+  /**
+   * SearchBar 컴포넌트의 입력값 변화를 감지하여 search 상태를 동기화하는 이벤트 핸들러입니다.
+   * @param {string} text - 검색어 또는 할 일 입력 텍스트
+   */
   const onSearch = (text: string) => {
     setSearch(text);
   }
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+
+  /**
+   * 폼 전송(Submit) 시 새로운 할 일 아이템을 등록하는 핸들러입니다.
+   * @param {React.FormEvent<HTMLFormElement>} e - 폼 전송 이벤트 객체
+   */
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!search || !search.trim()) return;
-    postItem(
-      {
-        name: search.trim(),
-      },
-      {
-        onSuccess: () => {
-          setSearch("");
-        },
-      },
-    )
-  }
-  const onCheckTodo = (item: Items) => {
-    if (!item.isCompleted) {
-      updateItem({
-        itemId: item.id,
-        data: {
-          isCompleted: true,
-        },
-      })
-    } else {
-      updateItem({
-        itemId: item.id,
-        data: {
-          isCompleted: false,
-        },
-      })
+    try {
+      if (!search || !search.trim()) return;
+      await postItem({ name: search.trim() });
+      setSearch("");
+    } catch (e) {
+      alert('error!!')
     }
   }
 
-  // UI 스타일
+  /**
+   * 목록 내 아이템의 체크박스를 클릭했을 때 완료 여부를 토글하여 업데이트 요청을 보내는 핸들러입니다.
+   * @param {Items} item - 대상 할 일 아이템 객체
+   */
+  const onCheckTodo = (item: Items) => {
+    updateItem({
+      itemId: item.id,
+      data: {
+        isCompleted: !item.isCompleted,
+      },
+    });
+  };
+
+  // UI 스타일 클래스 목록
   const containerStyle = "flex flex-col flex-1 gap-[14px]";
   const boxStyle = "flex flex-col items-center justify-center gap-6";
   const descStyle = "text-[16px] text-slate-400 font-bold text-center whitespace-pre-line"

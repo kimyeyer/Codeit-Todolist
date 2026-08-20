@@ -1,5 +1,10 @@
 import Link from "next/link";
 
+/**
+ * 애플리케이션 상단에 고정 표시되는 GNB(Global Navigation Bar) 컴포넌트입니다.
+ * 화면 크기(반응형)에 따라 로고 이미지(대형/소형)를 다르게 노출하며,
+ * 로고 클릭 시 메인('/') 페이지로 이동하도록 설정되어 있습니다.
+ */
 export default function Gnb() {
   return (
     <header

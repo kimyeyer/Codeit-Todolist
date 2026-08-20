@@ -3,14 +3,28 @@ import Plus from "../icons/Plus";
 import Delete from "../icons/Delete";
 import Check from "../icons/Check";
 
+/** 버튼 컴포넌트의 스타일 변형 타입 */
 export type ButtonVariant = "primary" | "secondary" | "danger" | "success";
 
+/**
+ * Button 컴포넌트의 Props 인터페이스입니다.
+ * HTML button 요소의 기본 속성을 모두 확장합니다.
+ */
 export interface propsInterface extends ButtonHTMLAttributes<HTMLButtonElement> {
+    /** 버튼 스타일 종류 (primary, secondary, danger, success) */
     variant?: ButtonVariant;
+    /** 버튼 내부에 표시할 아이콘 종류 (plus, delete, check 등 또는 React 노드) */
     icon?: "plus" | "delete" | "check" | ReactNode;
+    /** 버튼 텍스트 (텍스트는 모바일 뷰에서는 숨겨지고 데스크톱 뷰에서만 노출됨) */
     text?: string;
 }
 
+/**
+ * 다양한 스타일과 아이콘을 지원하는 공통 버튼 컴포넌트입니다.
+ * 테두리와 그림자 효과(Neubrutalism 스타일)가 적용되어 있습니다.
+ * 
+ * @param {propsInterface} props - 버튼 컴포넌트에 넘겨줄 속성들
+ */
 export default function Button({
     children,
     variant = "primary",
@@ -19,6 +33,7 @@ export default function Button({
     className = "",
     ...props
 }: propsInterface) {
+    /** 지정된 아이콘 키워드에 따라 적합한 SVG 아이콘 컴포넌트를 반환하는 헬퍼 함수 */
     const renderIcon = () => {
         if (!icon) return null;
         if (typeof icon === "string") {
