@@ -5,7 +5,7 @@ Next.js와 React Hook Form, React Query를 기반으로 구현한 할 일 목록
 
 ## 배포
 
-- **URL**: https://codeit-todolist-on379fv30-kimyeyers-projects.vercel.app/
+- **URL**: https://codeit-todolist-gilt.vercel.app/
 
 ---
 
