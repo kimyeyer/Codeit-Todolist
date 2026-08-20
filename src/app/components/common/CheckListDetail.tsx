@@ -25,7 +25,7 @@ interface propsInterface extends InputHTMLAttributes<HTMLInputElement> {
 export default function CheckListDetail({ textRef, textProps, checkboxRef, checkboxProps, isChecked = false }: propsInterface) {
     return (
         <div
-            className={`h-[64px] border-solid border-2 border-slate-900 rounded-3xl p-[9px] flex justify-center items-center gap-4 
+            className={`h-[64px] w-full lg:w-auto border-solid border-2 border-slate-900 rounded-3xl p-[9px] flex justify-center items-center gap-4 
                 ${isChecked ? "bg-violet-100" : ""}`}
         >
             <Checkbox

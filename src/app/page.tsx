@@ -71,9 +71,9 @@ export default function Home() {
   const descStyle = "text-[16px] text-slate-400 font-bold text-center whitespace-pre-line"
   const listStyle = "flex flex-col gap-4"
   return (
-    <main className="pt-[60px]">
+    <main className="">
       <form
-        className="flex flex-4 justify-center gap-4 px-[6px] lg:mx-auto"
+        className="flex flex-4 justify-center gap-4 px-[6px] lg:mx-auto pt-6"
         onSubmit={handleSubmit}
       >
         <SearchBar onSearch={onSearch} text={search} />
@@ -84,7 +84,7 @@ export default function Home() {
           type="submit"
         />
       </form>
-      <div className="flex flex-col lg:flex-row gap-6 pt-10 px-[6px] lg:mx-auto">
+      <div className="flex flex-col lg:flex-row gap-6 pt-10 px-[6px] lg:mx-auto w-full max-w-[1200px]">
         {/* todo 영역 */}
         <div className={containerStyle}>
           <img src="/images/todo.svg" alt="todo-title" width={100} height={36} />

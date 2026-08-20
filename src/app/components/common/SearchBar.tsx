@@ -17,7 +17,7 @@ interface propsInterface {
 export default function SearchBar({ onSearch, text = '' }: propsInterface) {
     return (
         <div
-            className="w-full max-w-[1000px] h-[56px] bg-[url('/images/search.svg')] bg-[length:100%_100%] bg-center bg-no-repeat"
+            className="w-full max-w-[1000px] h-14 bg-[url('/images/search.svg')] bg-[length:100%_100%] bg-center bg-no-repeat"
         >
 
             <input
