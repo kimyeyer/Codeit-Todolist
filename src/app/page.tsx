@@ -5,8 +5,6 @@ import Button from "@/app/components/common/Button";
 import CheckList from "@/app/components/common/CheckList";
 import SearchBar from "@/app/components/common/SearchBar";
 import { Item, Items, useGetItems, usePostItem, useUpdateItem } from "@/hooks/item";
-import Link from "next/link";
-import { catchError } from "next/error";
 
 const tenantId = process.env.NEXT_PUBLIC_TENANT_ID || '';
 
@@ -19,7 +17,7 @@ export default function Home() {
   const [search, setSearch] = useState<string>('');
 
   // 할 일 목록 조회 및 생성/수정용 React Query 커스텀 훅 호출
-  const { data = [], isLoading } = useGetItems({ tenantId });
+  const { data = [], isLoading } = useGetItems({});
   const { mutateAsync: postItem } = usePostItem();
   const { mutateAsync: updateItem } = useUpdateItem();
 
@@ -97,15 +95,15 @@ export default function Home() {
           ) : (
             <div className={listStyle}>
               {todoList.map((item) => (
-                <Link href={`/items/${item.id}`} key={item.id}>
-                  <CheckList
-                    text={item.name}
-                    isChecked={false}
-                    checkboxProps={{
-                      onChange: () => onCheckTodo(item)
-                    }}
-                  />
-                </Link>
+                <CheckList
+                  key={item.id}
+                  text={item.name}
+                  isChecked={false}
+                  href={`/items/${item.id}`}
+                  checkboxProps={{
+                    onChange: () => onCheckTodo(item)
+                  }}
+                />
               ))}
             </div>
           )}
@@ -122,15 +120,15 @@ export default function Home() {
           ) : (
             <div className={listStyle}>
               {doneList.map((item) => (
-                <Link href={`/items/${item.id}`} key={item.id}>
-                  <CheckList
-                    text={item.name}
-                    isChecked={true}
-                    checkboxProps={{
-                      onChange: () => onCheckTodo(item)
-                    }}
-                  />
-                </Link>
+                <CheckList
+                  key={item.id}
+                  text={item.name}
+                  isChecked={true}
+                  href={`/items/${item.id}`}
+                  checkboxProps={{
+                    onChange: () => onCheckTodo(item)
+                  }}
+                />
               ))}
             </div>
           )}

@@ -36,7 +36,7 @@ export default function CheckListDetail({ textRef, textProps, checkboxRef, check
             <input
                 ref={textRef}
                 type="text"
-                className={`text-[20px] leading-[23px] underline outline-none`}
+                className={`text-[20px] leading-[23px] font-bold underline outline-none`}
                 {...textProps}
             />
         </div>

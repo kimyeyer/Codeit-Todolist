@@ -5,7 +5,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
  * 할 일 목록 조회에 필요한 매개변수 인터페이스입니다.
  */
 interface UseItemsParams {
-    tenantId: string;
     page?: number;
     pageSize?: number;
 }
@@ -25,12 +24,11 @@ export interface Items {
  * @param {UseItemsParams} params - 조회 쿼리 매개변수 (tenantId, page, pageSize)
  * @returns React Query 조회 객체 (data: Items[] | undefined)
  */
-export const useGetItems = ({ tenantId, page = 1, pageSize = 10 }: UseItemsParams) => {
+export const useGetItems = ({ page = 1, pageSize = 10 }: UseItemsParams) => {
     return useQuery({
         queryKey: ["GET_ITEMS", page, pageSize],
         queryFn: () =>
             getAxiosFunc<UseItemsParams, Items[]>(`items`, {
-                tenantId,
                 page,
                 pageSize
             })
@@ -41,21 +39,20 @@ export const useGetItems = ({ tenantId, page = 1, pageSize = 10 }: UseItemsParam
  * 특정 할 일 상세 정보 조회에 필요한 매개변수 인터페이스입니다.
  */
 interface UseItemDetailParams {
-    tenantId: string;
     itemId: number;
 }
 
 /**
  * 특정 할 일의 상세 정보를 조회하는 React Query 커스텀 훅입니다.
  * 
- * @param {UseItemDetailParams} params - 상세 조회 매개변수 (tenantId, itemId)
+ * @param {UseItemDetailParams} params - 상세 조회 매개변수 (itemId)
  * @returns React Query 조회 객체 (data: Item | undefined)
  */
-export const useGetItemDetail = ({ tenantId, itemId }: UseItemDetailParams) => {
+export const useGetItemDetail = ({ itemId }: UseItemDetailParams) => {
     return useQuery({
         queryKey: ["GET_ITEM_DETAIL", itemId],
         queryFn: () =>
-            getAxiosFunc<UseItemDetailParams, Item>(`items/${itemId}`, { tenantId, itemId, })
+            getAxiosFunc<unknown, Item>(`items/${itemId}`)
     })
 }
 
@@ -128,9 +125,12 @@ export const useUpdateItem = () => {
         mutationFn: ({ itemId, data }: UpdateItemVariables) =>
             patchAxiosFunc<UpdateItemRequest, Item>(`items/${itemId}`, data,),
 
-        onSuccess: () => {
+        onSuccess: (data) => {
             queryClient.invalidateQueries({
                 queryKey: ["GET_ITEMS"],
+            });
+            queryClient.invalidateQueries({
+                queryKey: ["GET_ITEM_DETAIL", data.id],
             });
         },
     });

@@ -52,7 +52,7 @@ export default function Button({
     };
 
     const baseStyles =
-        "flex items-center justify-center gap-1 h-14 w-14 md:w-42 rounded-full border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] disabled:pointer-events-none cursor-pointer";
+        "flex items-center justify-center gap-1 h-14 w-14 md:w-[168px] rounded-full border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] disabled:pointer-events-none cursor-pointer";
 
     const variantStyles = {
         primary: "bg-slate-200 text-slate-900",

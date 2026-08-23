@@ -24,7 +24,7 @@ export default function ItemPage() {
     const { mutateAsync: deleteItemm } = useDeleteItem();
 
     // 특정 할 일의 원본 상세 데이터 조회
-    const { data } = useGetItemDetail({ tenantId, itemId: Number(itemId) });
+    const { data } = useGetItemDetail({ itemId: Number(itemId) });
 
     // React Hook Form을 사용한 폼 제어 및 관리
     const { register, handleSubmit, reset, formState, setValue, watch } = useForm<Item>();
@@ -44,7 +44,16 @@ export default function ItemPage() {
     const onSubmit: SubmitHandler<Item> = async (data) => {
         try {
             const { name, memo, imageUrl, isCompleted, id } = data
-            await updateItem({ itemId: id, data: { name, memo, imageUrl, isCompleted } });
+            const targetId = Number(itemId);
+            const payload: any = {
+                name,
+                memo: memo || "",
+                isCompleted: isCompleted,
+            };
+            if (imageUrl) {
+                payload.imageUrl = imageUrl;
+            }
+            await updateItem({ itemId: id, data: payload });
             alert("수정완료!!")
             router.push('/')
         }
@@ -84,7 +93,7 @@ export default function ItemPage() {
                 {/* 이미지, 메모영역 */}
                 <section className="w-full flex flex-col lg:flex-row gap-6 mt-6">
                     {/* 이미지 영역 */}
-                    <div className="relative flex justify-center border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 h-[311px] w-full lg:w-[384px] lg:shrink-0" >
+                    <div className="relative flex justify-center border-2 border-dashed border-slate-300 rounded-2xl bg-slate-100 h-[311px] w-full lg:w-[384px] lg:shrink-0" >
                         {watch('imageUrl')
                             ? <img src={watch("imageUrl")} alt="" />
                             : <img width={64} height={64} alt="/images/image.svg" src="/images/image.svg" />

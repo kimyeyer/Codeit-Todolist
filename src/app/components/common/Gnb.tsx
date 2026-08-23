@@ -21,7 +21,7 @@ export default function Gnb() {
         pl-6 lg:pl-[360px]
       "
     >
-      <Link href={`/`}>
+      <a href={`/`}>
         <img
           src="/images/logo-lg.svg"
           alt="로고"
@@ -33,7 +33,7 @@ export default function Gnb() {
           alt="로고"
           className="block md:hidden"
         />
-      </Link>
+      </a>
 
     </header>
   );
